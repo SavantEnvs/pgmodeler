@@ -1,0 +1,13 @@
+project: savantenvs/pgmodeler
+target: fuzz_dbm
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_dbm/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_dbm
+    libfuzzer: true
+    timeout: 10
+    # Seeds exceed Mayhem's 8192-byte default (largest: 22017-byte northwind.dbm); without this they are truncated.
+    max_length: 65536
+    env:
+      QT_QPA_PLATFORM: offscreen

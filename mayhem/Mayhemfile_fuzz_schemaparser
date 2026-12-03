@@ -1,0 +1,11 @@
+project: savantenvs/pgmodeler
+target: fuzz_schemaparser
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_schemaparser/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_schemaparser
+    libfuzzer: true
+    timeout: 5
+    env:
+      QT_QPA_PLATFORM: offscreen

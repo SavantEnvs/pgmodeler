@@ -1,0 +1,13 @@
+project: savantenvs/pgmodeler
+target: fuzz_omf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_omf/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_omf
+    libfuzzer: true
+    timeout: 10
+    # Seeds exceed Mayhem's 8192-byte default (largest: 9405-byte demo.omf); without this they are truncated.
+    max_length: 65536
+    env:
+      QT_QPA_PLATFORM: offscreen
